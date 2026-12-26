@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+
+<div class="admin-page-head">
+  <div>
+    <p class="admin-page-head__eyebrow">کافه‌ها / ویرایش</p>
+    <h2 class="admin-page-head__title">ویرایش «<%= cafe.name %>»</h2>
+    <p class="admin-page-head__text">تغییرات را اعمال کنید و ذخیره کنید. برای تغییر وضعیت انتشار، گزینه مناسب را از فهرست «وضعیت انتشار» انتخاب کنید.</p>
+  </div>
+  <a class="admin-btn admin-btn--ghost" href="/admin/cafes/<%= cafe.id %>">بازگشت به جزئیات</a>
+</div>
+
+<%- include('_form') %>
+
+<%- include('../partials/footer') %>

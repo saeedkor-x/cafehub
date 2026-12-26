@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121328">
+  <title><%= pageTitle %> | پنل مدیریت CafeHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin-assets/admin.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="منوی مدیریت">
+      <a class="admin-brand" href="/admin">
+        <span class="admin-brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <path d="M20.5 4.5c-2.5 2.6-2.5 5.2 0 7.8s2.5 5.2 0 7.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M28.5 7.5c-1.8 1.9-1.8 3.8 0 5.7s1.8 3.8 0 5.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M8 20.5h28v7.8c0 6.1-4.5 10.7-10.6 10.7h-6.8C12.5 39 8 34.4 8 28.3v-7.8Z" fill="currentColor"/>
+            <path d="M36 23.5h1.5a5.25 5.25 0 0 1 0 10.5H35.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="4.5" y="43" width="31" height="3.4" rx="1.7" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="admin-brand__text">
+          <span class="admin-brand__name" lang="en">CafeHub</span>
+          <span class="admin-brand__sub">پنل مدیریت</span>
+        </span>
+      </a>
+
+      <nav class="admin-nav" aria-label="بخش‌های پنل مدیریت">
+        <p class="admin-nav__label">مدیریت</p>
+        <a class="admin-nav__link <%= activeNav === 'dashboard' ? 'is-active' : '' %>" href="/admin" <%= activeNav === 'dashboard' ? 'aria-current="page"' : '' %>>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>
+          <span>داشبورد</span>
+        </a>
+        <a class="admin-nav__link <%= activeNav === 'cafes' ? 'is-active' : '' %>" href="/admin/cafes" <%= activeNav === 'cafes' ? 'aria-current="page"' : '' %>>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9.5 6.6 4h10.8L19 9.5"/><path d="M5 9.5a2.3 2.3 0 0 0 4.6 0 2.3 2.3 0 0 0 4.6 0 2.3 2.3 0 0 0 4.6 0v9.3h-4.6v-3.6H9.8v3.6H5Z"/></svg>
+          <span>کافه‌ها</span>
+        </a>
+        <a class="admin-nav__link <%= activeNav === 'cafe-new' ? 'is-active' : '' %>" href="/admin/cafes/new" <%= activeNav === 'cafe-new' ? 'aria-current="page"' : '' %>>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>افزودن کافه</span>
+        </a>
+
+        <p class="admin-nav__label">محتوا</p>
+        <a class="admin-nav__link <%= activeNav === 'content' ? 'is-active' : '' %>" href="/admin/content" <%= activeNav === 'content' ? 'aria-current="page"' : '' %>>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4.2L19.4 8.8a2.4 2.4 0 0 0 0-3.4l-.8-.8a2.4 2.4 0 0 0-3.4 0L4 15.8V20Z"/><path d="m13.8 6 4.2 4.2"/></svg>
+          <span>محتوای سایت</span>
+        </a>
+      </nav>
+
+      <div class="admin-sidebar__footer">
+        <div class="admin-user">
+          <span class="admin-user__avatar" aria-hidden="true"><%= admin.username.trim().charAt(0).toUpperCase() %></span>
+          <span class="admin-user__meta">
+            <span class="admin-user__name"><%= admin.username %></span>
+            <span class="admin-user__email"><%= admin.email %></span>
+          </span>
+        </div>
+        <form action="/admin/logout" method="post">
+          <button class="admin-logout" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H10"/><path d="M15 8l4 4-4 4M19 12H9"/></svg>
+            <span>خروج از حساب</span>
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <div class="admin-overlay" id="admin-overlay" aria-hidden="true"></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button class="admin-menu-btn" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="باز کردن منوی مدیریت">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>منو</span>
+        </button>
+
+        <div class="admin-topbar__heading">
+          <p class="admin-topbar__eyebrow">پنل مدیریت CafeHub</p>
+          <h1 class="admin-topbar__title"><%= pageTitle %></h1>
+        </div>
+
+        <div class="admin-topbar__actions">
+          <a class="admin-btn admin-btn--ghost admin-btn--sm" href="/" target="_blank" rel="noopener noreferrer">مشاهده سایت ↗</a>
+        </div>
+      </header>
+
+      <main class="admin-content" id="main-content">
+        <% if (flash) { %>
+          <div class="admin-alert admin-alert--<%= flash.type === 'error' ? 'error' : 'success' %>" role="<%= flash.type === 'error' ? 'alert' : 'status' %>">
+            <span><%= flash.message %></span>
+          </div>
+        <% } %>

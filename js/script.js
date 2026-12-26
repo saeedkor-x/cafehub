@@ -159,36 +159,8 @@
   updateActiveLink();
 
   /* ---------- 3) پنجره جزئیات کافه ---------- */
-  var cafes = {
-    sonal: {
-      name: "سونال",
-      rating: "4.6",
-      description:
-        "کافه‌ای مدرن با منوی متنوع؛ جایی دنج برای دورهمی‌های دوستانه و نوشیدن یک قهوه تازه.",
-      address: "تهران، خیابان ولیعصر، پلاک ۲۴۰",
-      hours: "هر روز، از ۸ صبح تا ۱۲ شب",
-      special: "لاته ورد و کیک هویج خانگی"
-    },
-    reyona: {
-      name: "ریونا",
-      rating: "4.8",
-      description:
-        "تجربه‌ای متفاوت در قلب شهر؛ فضایی روشن و صمیمی با منوی صبحانه و قهوه‌های دست‌ساز.",
-      address: "تهران، خیابان فرشته، پلاک ۱۸",
-      hours: "هر روز، از ۹ صبح تا ۱۱ شب",
-      special: "کولد برو و چیزکیک توت‌فرنگی"
-    },
-    milano: {
-      name: "میلانو",
-      rating: "4.7",
-      description:
-        "یک کافه دنج با قهوه‌های خاص و فضای آرام؛ مناسب برای مطالعه، کار یا یک گفت‌وگوی بی‌عجله.",
-      address: "تهران، خیابان کریم‌خان، پلاک ۷۵",
-      hours: "هر روز، از ۸ صبح تا ۱۱ شب",
-      special: "کاپوچینو و براونی شکلاتی"
-    }
-  };
-
+  /* اطلاعات هر کافه از data-attributeهای کارت همان کافه خوانده می‌شود
+     (این مقادیر در سمت سرور از پایگاه داده در صفحه قرار می‌گیرند). */
   var modal = document.getElementById("cafe-modal");
   var detailButtons = document.querySelectorAll(".cafe-details");
 
@@ -207,25 +179,26 @@
       if (modal.open) modal.close();
     }
 
+    function setFact(factId, valueId, value) {
+      var fact = document.getElementById(factId);
+      var valueElement = document.getElementById(valueId);
+      if (valueElement) valueElement.textContent = value || "";
+      if (fact) fact.hidden = !value;
+    }
+
     detailButtons.forEach(function (button) {
       button.addEventListener("click", function () {
-        var cafe = cafes[button.dataset.cafe];
-        var card = button.closest(".cafe-card");
-        if (!cafe || !card) return;
+        var data = button.dataset;
 
-        var cardImage = card.querySelector("img");
+        modalTitle.textContent = data.name || "";
+        modalRating.textContent = data.rating || "";
+        modalDesc.textContent = data.description || "";
+        modalImage.src = data.image || "";
+        modalImage.alt = data.imageAlt || "";
 
-        modalTitle.textContent = cafe.name;
-        modalRating.textContent = cafe.rating;
-        modalDesc.textContent = cafe.description;
-        modalAddress.textContent = cafe.address;
-        modalHours.textContent = cafe.hours;
-        modalSpecial.textContent = cafe.special;
-
-        if (cardImage) {
-          modalImage.src = cardImage.getAttribute("src");
-          modalImage.alt = cardImage.alt;
-        }
+        setFact("modal-fact-address", "modal-address", data.address);
+        setFact("modal-fact-hours", "modal-hours", data.hours);
+        setFact("modal-fact-special", "modal-special", data.special);
 
         modal.showModal();
         document.body.classList.add("modal-open");

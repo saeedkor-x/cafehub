@@ -1,0 +1,81 @@
+<%- include('../partials/header') %>
+
+<div class="admin-page-head">
+  <div>
+    <p class="admin-page-head__eyebrow">کافه‌ها / جزئیات</p>
+    <h2 class="admin-page-head__title"><%= cafe.name %></h2>
+    <p class="admin-page-head__text">شناسه #<%= cafe.id %> · آخرین ویرایش: <%= formatDateTime(cafe.updated_at) %></p>
+  </div>
+  <div class="admin-page-head__actions">
+    <a class="admin-btn admin-btn--ghost" href="/admin/cafes">بازگشت به لیست</a>
+    <a class="admin-btn admin-btn--gold" href="/admin/cafes/<%= cafe.id %>/edit">ویرایش کافه</a>
+  </div>
+</div>
+
+<div class="admin-detail-grid">
+  <section class="admin-panel admin-detail-media">
+    <div class="admin-detail-media__frame">
+      <img src="<%= cafe.image_path %>" alt="<%= cafe.image_alt || ('تصویر کافه ' + cafe.name) %>" width="714" height="306">
+    </div>
+    <div class="admin-detail-media__footer">
+      <span class="admin-badge <%= cafe.is_active ? 'admin-badge--active' : 'admin-badge--inactive' %>">
+        <%= cafe.is_active ? 'فعال — در سایت نمایش داده می‌شود' : 'غیرفعال — در سایت نمایش داده نمی‌شود' %>
+      </span>
+      <span class="admin-rating">★ <%= formatRating(cafe.rating) %> از ۵</span>
+    </div>
+  </section>
+
+  <section class="admin-panel">
+    <div class="admin-panel__head">
+      <h2 class="admin-panel__title">اطلاعات ثبت‌شده</h2>
+    </div>
+
+    <dl class="admin-detail-list">
+      <div>
+        <dt>نام کافه</dt>
+        <dd><%= cafe.name %></dd>
+      </div>
+      <div>
+        <dt>توضیح کوتاه کارت</dt>
+        <dd><%= cafe.short_description || '—' %></dd>
+      </div>
+      <div>
+        <dt>توضیحات کامل</dt>
+        <dd class="admin-preline"><%= cafe.description %></dd>
+      </div>
+      <div>
+        <dt>آدرس</dt>
+        <dd><%= cafe.address %></dd>
+      </div>
+      <div>
+        <dt>ساعت کاری</dt>
+        <dd><%= cafe.hours || 'ثبت نشده' %></dd>
+      </div>
+      <div>
+        <dt>پیشنهاد ویژه</dt>
+        <dd><%= cafe.special || 'ثبت نشده' %></dd>
+      </div>
+      <div>
+        <dt>وضعیت انتشار</dt>
+        <dd><%= cafe.is_active ? 'فعال' : 'غیرفعال' %></dd>
+      </div>
+      <div>
+        <dt>تاریخ ایجاد</dt>
+        <dd><%= formatDateTime(cafe.created_at) %></dd>
+      </div>
+      <div>
+        <dt>آخرین ویرایش</dt>
+        <dd><%= formatDateTime(cafe.updated_at) %></dd>
+      </div>
+    </dl>
+
+    <div class="admin-detail-actions">
+      <a class="admin-btn admin-btn--gold" href="/admin/cafes/<%= cafe.id %>/edit">ویرایش کافه</a>
+      <form action="/admin/cafes/<%= cafe.id %>/delete" method="post" data-confirm="آیا از حذف کافه «<%= cafe.name %>» مطمئن هستید؟ این عمل قابل بازگشت نیست.">
+        <button class="admin-btn admin-btn--danger" type="submit">حذف کافه</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>

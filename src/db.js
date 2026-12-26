@@ -1,0 +1,16 @@
+const fs = require('fs');
+const path = require('path');
+const Database = require('better-sqlite3');
+const config = require('./config');
+
+// Make sure the database folder exists before SQLite opens the file.
+fs.mkdirSync(path.dirname(config.dbPath), { recursive: true });
+
+const db = new Database(config.dbPath);
+db.pragma('foreign_keys = ON');
+
+// Apply the schema. Every statement uses IF NOT EXISTS, so this is safe to run often.
+const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
+db.exec(schema);
+
+module.exports = db;

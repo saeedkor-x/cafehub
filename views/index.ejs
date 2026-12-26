@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
@@ -55,6 +55,15 @@
 
       <symbol id="icon-pin" viewBox="0 0 24 24">
         <path d="M12 2.5a7 7 0 0 0-7 7c0 5 7 12 7 12s7-7 7-12a7 7 0 0 0-7-7Zm0 9.6a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4Z" fill="currentColor"/>
+      </symbol>
+
+      <symbol id="icon-phone" viewBox="0 0 24 24">
+        <path d="M7.1 3.5 4.4 4.9c-.9.5-1.4 1.5-1.2 2.5.8 5.1 3.3 9.6 7.1 12.7 1 .8 2.2 1.5 3.5 2 1 .3 2.1 0 2.7-.9l1.6-2.5c.4-.6.3-1.4-.3-1.9l-3.2-2.5c-.5-.4-1.3-.4-1.8 0l-1.6 1.2c-1.7-1.1-3.1-2.5-4.1-4.2l1.2-1.6c.4-.5.4-1.3-.1-1.8L7.1 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="m4.5 7.5 7.5 5.8 7.5-5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       </symbol>
 
       <symbol id="icon-instagram" viewBox="0 0 24 24">
@@ -137,7 +146,7 @@
   </header>
 
   <main>
-    <!-- بخش اصلی (Hero) -->
+    <!-- بخش اصلی (Hero) — محتوای این بخش از پایگاه داده خوانده می‌شود -->
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero__media" aria-hidden="true"></div>
 
@@ -147,12 +156,12 @@
             <svg viewBox="0 0 48 48" focusable="false"><use href="#icon-sparkle"></use></svg>
           </span>
           <h1 class="hero__title" id="hero-title">
-            به دنیای <span class="hero__accent">کافه‌ها</span> خوش آمدید!
+            <%- heroTitleHtml %>
           </h1>
-          <p class="hero__text">بهترین کافه‌های شهر را کشف کنید و لحظاتی خاص بسازید.</p>
+          <p class="hero__text"><%= content.hero_subtitle %></p>
           <a class="btn btn--gold hero__cta" href="#cafes">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-search"></use></svg>
-            <span>مشاهده کافه‌ها</span>
+            <span><%= content.hero_button_text %></span>
           </a>
         </div>
       </div>
@@ -168,67 +177,50 @@
         <div class="section-heading">
           <div class="section-heading__row">
             <span class="title-line" aria-hidden="true"></span>
-            <h2 class="section-heading__title" id="cafes-title">کافه‌های محبوب</h2>
+            <h2 class="section-heading__title" id="cafes-title"><%= content.cafes_title %></h2>
             <span class="title-line" aria-hidden="true"></span>
           </div>
-          <p class="section-heading__text">از بین بهترین کافه‌ها، انتخاب کنید</p>
+          <% if (content.cafes_subtitle) { %>
+            <p class="section-heading__text"><%= content.cafes_subtitle %></p>
+          <% } %>
         </div>
 
-        <div class="cafe-grid">
-          <!-- سونال -->
-          <article class="cafe-card">
-            <div class="cafe-card__media">
-              <img src="assets/02-sonal-cafe.webp" alt="نمای بیرونی کافه سونال با تابلوی نورانی" width="357" height="153" loading="lazy" decoding="async">
-            </div>
-            <div class="cafe-card__body">
-              <h3 class="cafe-card__name">سونال</h3>
-              <p class="cafe-card__desc">کافه‌ای مدرن با منوی متنوع.</p>
-              <div class="cafe-card__footer">
-                <button class="btn btn--outline btn--sm cafe-details" type="button" data-cafe="sonal" aria-haspopup="dialog">مشاهده جزئیات</button>
-                <span class="rating" aria-label="امتیاز ۴.۶ از ۵">
-                  <svg class="rating__star" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
-                  <span class="rating__value" lang="en">4.6</span>
-                </span>
-              </div>
-            </div>
-          </article>
-
-          <!-- ریونا -->
-          <article class="cafe-card">
-            <div class="cafe-card__media">
-              <img src="assets/03-reyona-cafe.webp" alt="نمای بیرونی کافه ریونا در شب" width="354" height="153" loading="lazy" decoding="async">
-            </div>
-            <div class="cafe-card__body">
-              <h3 class="cafe-card__name">ریونا</h3>
-              <p class="cafe-card__desc">تجربه‌ای متفاوت در قلب شهر.</p>
-              <div class="cafe-card__footer">
-                <button class="btn btn--outline btn--sm cafe-details" type="button" data-cafe="reyona" aria-haspopup="dialog">مشاهده جزئیات</button>
-                <span class="rating" aria-label="امتیاز ۴.۸ از ۵">
-                  <svg class="rating__star" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
-                  <span class="rating__value" lang="en">4.8</span>
-                </span>
-              </div>
-            </div>
-          </article>
-
-          <!-- میلانو -->
-          <article class="cafe-card">
-            <div class="cafe-card__media">
-              <img src="assets/04-milano-cafe.webp" alt="فضای داخلی دنج کافه میلانو با نورپردازی گرم" width="357" height="153" loading="lazy" decoding="async">
-            </div>
-            <div class="cafe-card__body">
-              <h3 class="cafe-card__name">میلانو</h3>
-              <p class="cafe-card__desc">یک کافه دنج با قهوه‌های خاص و فضای آرام.</p>
-              <div class="cafe-card__footer">
-                <button class="btn btn--outline btn--sm cafe-details" type="button" data-cafe="milano" aria-haspopup="dialog">مشاهده جزئیات</button>
-                <span class="rating" aria-label="امتیاز ۴.۷ از ۵">
-                  <svg class="rating__star" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
-                  <span class="rating__value" lang="en">4.7</span>
-                </span>
-              </div>
-            </div>
-          </article>
-        </div>
+        <% if (cafes.length === 0) { %>
+          <p class="cafe-empty">در حال حاضر کافه‌ای برای نمایش وجود ندارد. به‌زودی سر می‌زنیم!</p>
+        <% } else { %>
+          <div class="cafe-grid">
+            <% cafes.forEach(function (cafe) { %>
+              <article class="cafe-card">
+                <div class="cafe-card__media">
+                  <img src="<%= cafe.image_path %>" alt="<%= cafe.image_alt %>" width="357" height="153" loading="lazy" decoding="async">
+                </div>
+                <div class="cafe-card__body">
+                  <h3 class="cafe-card__name"><%= cafe.name %></h3>
+                  <p class="cafe-card__desc"><%= cafe.short_description %></p>
+                  <div class="cafe-card__footer">
+                    <button
+                      class="btn btn--outline btn--sm cafe-details"
+                      type="button"
+                      aria-haspopup="dialog"
+                      data-name="<%= cafe.name %>"
+                      data-rating="<%= formatRating(cafe.rating) %>"
+                      data-description="<%= cafe.description %>"
+                      data-address="<%= cafe.address %>"
+                      data-hours="<%= cafe.hours %>"
+                      data-special="<%= cafe.special %>"
+                      data-image="<%= cafe.image_path %>"
+                      data-image-alt="<%= cafe.image_alt %>"
+                    >مشاهده جزئیات</button>
+                    <span class="rating" aria-label="امتیاز <%= formatRating(cafe.rating) %> از ۵">
+                      <svg class="rating__star" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                      <span class="rating__value" lang="en"><%= formatRating(cafe.rating) %></span>
+                    </span>
+                  </div>
+                </div>
+              </article>
+            <% }); %>
+          </div>
+        <% } %>
       </div>
     </section>
 
@@ -238,7 +230,7 @@
         <div class="about__visual">
           <div class="about__photo-wrap">
             <div class="about__photo">
-              <img src="assets/05-coffee-feature-redesigned.webp" alt="فنجان قهوه لاته‌آرت در کنار دانه‌های قهوه روی میز چوبی" width="1672" height="471" loading="lazy" decoding="async">
+              <img src="/assets/05-coffee-feature-redesigned.webp" alt="فنجان قهوه لاته‌آرت در کنار دانه‌های قهوه روی میز چوبی" width="1672" height="471" loading="lazy" decoding="async">
             </div>
             <span class="sparkle about__sparkle" aria-hidden="true">
               <svg viewBox="0 0 48 48" focusable="false"><use href="#icon-sparkle"></use></svg>
@@ -247,11 +239,11 @@
         </div>
 
         <div class="about__content">
-          <p class="about__eyebrow">چرا کافه هاب؟</p>
-          <h2 class="about__title" id="about-title">انتخابی مطمئن برای عاشقان قهوه</h2>
-          <p class="about__text">
-            ما در کافه هاب، بهترین کافه‌های شهر را برای شما گردآوری کرده‌ایم تا تجربه‌ای لذت‌بخش و فراموش‌نشدنی داشته باشید.
-          </p>
+          <% if (content.about_eyebrow) { %>
+            <p class="about__eyebrow"><%= content.about_eyebrow %></p>
+          <% } %>
+          <h2 class="about__title" id="about-title"><%= content.about_title %></h2>
+          <p class="about__text"><%= content.about_text %></p>
 
           <ul class="features">
             <li class="feature">
@@ -283,30 +275,46 @@
         </div>
       </div>
 
-      <ul class="socials" aria-label="شبکه‌های اجتماعی کافه هاب">
-        <li>
-          <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام کافه هاب">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-instagram"></use></svg>
-          </a>
-        </li>
-        <li>
-          <a class="social-link" href="https://telegram.org/" target="_blank" rel="noopener noreferrer" aria-label="تلگرام کافه هاب">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-telegram"></use></svg>
-          </a>
-        </li>
-        <li>
-          <a class="social-link" href="#home" aria-label="فروشگاه آنلاین کافه هاب">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-store"></use></svg>
-          </a>
-        </li>
-      </ul>
+      <%
+        const socialLinks = [
+          { url: content.social_instagram, icon: 'icon-instagram', label: 'اینستاگرام کافه هاب' },
+          { url: content.social_telegram, icon: 'icon-telegram', label: 'تلگرام کافه هاب' },
+          { url: content.social_store, icon: 'icon-store', label: 'فروشگاه آنلاین کافه هاب' }
+        ].filter(function (link) { return Boolean(link.url); });
+      %>
+      <% if (socialLinks.length > 0) { %>
+        <ul class="socials" aria-label="شبکه‌های اجتماعی کافه هاب">
+          <% socialLinks.forEach(function (link) { %>
+            <li>
+              <a class="social-link"
+                 href="<%= link.url %>"
+                 aria-label="<%= link.label %>"
+                 <% if (isExternalUrl(link.url)) { %>target="_blank" rel="noopener noreferrer"<% } %>>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#<%= link.icon %>"></use></svg>
+              </a>
+            </li>
+          <% }); %>
+        </ul>
+      <% } %>
 
       <div class="footer__info">
         <p class="footer__address">
           <svg class="footer__pin" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg>
-          <span>تهران، خیابان آزادی، پلاک ۱۲۳</span>
+          <span><%= content.address %></span>
         </p>
-        <p class="footer__copy" lang="en" dir="ltr">© 2026 CafeHub. All rights reserved.</p>
+        <% if (content.phone) { %>
+          <p class="footer__meta">
+            <svg class="footer__meta-icon" aria-hidden="true" focusable="false"><use href="#icon-phone"></use></svg>
+            <a href="<%= telHref %>" dir="ltr"><%= content.phone %></a>
+          </p>
+        <% } %>
+        <% if (content.email) { %>
+          <p class="footer__meta">
+            <svg class="footer__meta-icon" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg>
+            <a href="mailto:<%= content.email %>" dir="ltr"><%= content.email %></a>
+          </p>
+        <% } %>
+        <p class="footer__copy" lang="en" dir="ltr">© <%= currentYear %> CafeHub. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -319,29 +327,29 @@
       </button>
 
       <div class="cafe-modal__media">
-        <img id="modal-image" src="assets/02-sonal-cafe.webp" alt="" width="357" height="153">
+        <img id="modal-image" src="<%= firstImage %>" alt="" width="357" height="153">
       </div>
 
       <div class="cafe-modal__body">
         <div class="cafe-modal__head">
-          <h3 class="cafe-modal__title" id="modal-title">سونال</h3>
+          <h3 class="cafe-modal__title" id="modal-title"></h3>
           <span class="rating" aria-label="امتیاز کافه">
             <svg class="rating__star" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
-            <span class="rating__value" id="modal-rating" lang="en">4.6</span>
+            <span class="rating__value" id="modal-rating" lang="en"></span>
           </span>
         </div>
         <p class="cafe-modal__desc" id="modal-desc"></p>
 
         <dl class="cafe-modal__facts">
-          <div class="cafe-modal__fact">
+          <div class="cafe-modal__fact" id="modal-fact-address">
             <dt>آدرس</dt>
             <dd id="modal-address"></dd>
           </div>
-          <div class="cafe-modal__fact">
+          <div class="cafe-modal__fact" id="modal-fact-hours">
             <dt>ساعت کاری</dt>
             <dd id="modal-hours"></dd>
           </div>
-          <div class="cafe-modal__fact">
+          <div class="cafe-modal__fact" id="modal-fact-special">
             <dt>پیشنهاد ویژه</dt>
             <dd id="modal-special"></dd>
           </div>
@@ -350,6 +358,6 @@
     </div>
   </dialog>
 
-  <script src="js/script.js"></script>
+  <script src="/js/script.js"></script>
 </body>
 </html>

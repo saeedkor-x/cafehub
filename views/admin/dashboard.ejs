@@ -1,0 +1,125 @@
+<%- include('partials/header') %>
+
+<section class="welcome-panel">
+  <div class="welcome-panel__content">
+    <p class="welcome-panel__eyebrow">خوش آمدید، <%= admin.username %></p>
+    <h2 class="welcome-panel__title">مدیریت CafeHub در یک نگاه</h2>
+    <p class="welcome-panel__text">از این‌جا می‌توانید کافه‌ها را اضافه، ویرایش یا حذف کنید و متن‌های صفحه اصلی را تغییر دهید. تغییرات بلافاصله در سایت نمایش داده می‌شوند.</p>
+  </div>
+  <div class="welcome-panel__actions">
+    <a class="admin-btn admin-btn--gold" href="/admin/cafes/new">افزودن کافه جدید</a>
+    <a class="admin-btn admin-btn--ghost" href="/admin/content">ویرایش محتوای سایت</a>
+  </div>
+</section>
+
+<section class="admin-stats" aria-label="آمار کلی سایت">
+  <article class="stat-card">
+    <span class="stat-card__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M5 9.5 6.6 4h10.8L19 9.5"/><path d="M5 9.5a2.3 2.3 0 0 0 4.6 0 2.3 2.3 0 0 0 4.6 0 2.3 2.3 0 0 0 4.6 0v9.3h-4.6v-3.6H9.8v3.6H5Z"/></svg>
+    </span>
+    <div>
+      <p class="stat-card__label">کل کافه‌ها</p>
+      <p class="stat-card__value"><%= formatNumber(stats.totalCafes) %></p>
+    </div>
+  </article>
+
+  <article class="stat-card stat-card--active">
+    <span class="stat-card__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.4 2.5 4.6-5"/></svg>
+    </span>
+    <div>
+      <p class="stat-card__label">کافه‌های فعال</p>
+      <p class="stat-card__value"><%= formatNumber(stats.activeCafes) %></p>
+    </div>
+  </article>
+
+  <article class="stat-card stat-card--inactive">
+    <span class="stat-card__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/></svg>
+    </span>
+    <div>
+      <p class="stat-card__label">کافه‌های غیرفعال</p>
+      <p class="stat-card__value"><%= formatNumber(stats.inactiveCafes) %></p>
+    </div>
+  </article>
+
+  <article class="stat-card stat-card--rating">
+    <span class="stat-card__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>
+    </span>
+    <div>
+      <p class="stat-card__label">میانگین امتیاز</p>
+      <p class="stat-card__value"><%= stats.averageRating %><% if (stats.averageRating !== '—') { %> <span class="stat-card__unit">از ۵</span><% } %></p>
+    </div>
+  </article>
+
+  <article class="stat-card stat-card--views">
+    <span class="stat-card__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M3.5 12s3.1-6 8.5-6 8.5 6 8.5 6-3.1 6-8.5 6-8.5-6-8.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+    </span>
+    <div>
+      <p class="stat-card__label">بازدید صفحه اصلی</p>
+      <p class="stat-card__value"><%= formatNumber(stats.pageViews) %></p>
+    </div>
+  </article>
+</section>
+
+<div class="admin-grid">
+  <section class="admin-panel">
+    <div class="admin-panel__head">
+      <div>
+        <h2 class="admin-panel__title">کافه‌های اخیراً به‌روزرسانی‌شده</h2>
+        <p class="admin-panel__subtitle">آخرین کافه‌هایی که اطلاعات آن‌ها تغییر کرده است</p>
+      </div>
+      <a class="admin-link" href="/admin/cafes">مشاهده همه</a>
+    </div>
+
+    <% if (recentCafes.length === 0) { %>
+      <div class="admin-empty">
+        <p>هنوز کافه‌ای ثبت نشده است.</p>
+        <a class="admin-btn admin-btn--gold admin-btn--sm" href="/admin/cafes/new">افزودن اولین کافه</a>
+      </div>
+    <% } else { %>
+      <ul class="recent-list">
+        <% recentCafes.forEach(function (cafe) { %>
+          <li class="recent-item">
+            <img class="recent-item__thumb" src="<%= cafe.image_path %>" alt="" width="76" height="48" loading="lazy">
+            <div class="recent-item__main">
+              <a class="recent-item__name" href="/admin/cafes/<%= cafe.id %>"><%= cafe.name %></a>
+              <span class="recent-item__meta">امتیاز <%= formatRating(cafe.rating) %> · <%= formatDateTime(cafe.updated_at) %></span>
+            </div>
+            <span class="admin-badge <%= cafe.is_active ? 'admin-badge--active' : 'admin-badge--inactive' %>"><%= cafe.is_active ? 'فعال' : 'غیرفعال' %></span>
+            <a class="admin-icon-btn" href="/admin/cafes/<%= cafe.id %>/edit" aria-label="ویرایش <%= cafe.name %>" title="ویرایش">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4.2L19.4 8.8a2.4 2.4 0 0 0 0-3.4l-.8-.8a2.4 2.4 0 0 0-3.4 0L4 15.8V20Z"/><path d="m13.8 6 4.2 4.2"/></svg>
+            </a>
+          </li>
+        <% }); %>
+      </ul>
+    <% } %>
+  </section>
+
+  <aside class="admin-panel admin-panel--info">
+    <div class="admin-panel__head">
+      <h2 class="admin-panel__title">وضعیت سایت</h2>
+    </div>
+
+    <dl class="status-list">
+      <div>
+        <dt>آدرس صفحه اصلی</dt>
+        <dd><a class="admin-link" href="/" target="_blank" rel="noopener noreferrer">مشاهده سایت ↗</a></dd>
+      </div>
+      <div>
+        <dt>آخرین ویرایش محتوای سایت</dt>
+        <dd><%= formatDateTime(contentUpdatedAt) %></dd>
+      </div>
+      <div>
+        <dt>میانگین امتیاز کافه‌ها</dt>
+        <dd><%= stats.averageRating %><% if (stats.averageRating !== '—') { %> از ۵<% } %></dd>
+      </div>
+    </dl>
+
+    <p class="admin-panel__note">شمارنده «بازدید صفحه اصلی» با هر بار باز شدن صفحه اصلی توسط بازدیدکنندگان یک واحد افزایش پیدا می‌کند.</p>
+  </aside>
+</div>
+
+<%- include('partials/footer') %>

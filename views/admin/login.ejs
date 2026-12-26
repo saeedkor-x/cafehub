@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121328">
+  <title><%= pageTitle %> | CafeHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin-assets/admin.css">
+</head>
+<body class="admin-login-body">
+  <main class="login-shell">
+    <section class="login-card" aria-labelledby="login-title">
+      <a class="login-brand" href="/" aria-label="CafeHub — صفحه اصلی">
+        <span class="login-brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <path d="M20.5 4.5c-2.5 2.6-2.5 5.2 0 7.8s2.5 5.2 0 7.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M28.5 7.5c-1.8 1.9-1.8 3.8 0 5.7s1.8 3.8 0 5.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M8 20.5h28v7.8c0 6.1-4.5 10.7-10.6 10.7h-6.8C12.5 39 8 34.4 8 28.3v-7.8Z" fill="currentColor"/>
+            <path d="M36 23.5h1.5a5.25 5.25 0 0 1 0 10.5H35.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="4.5" y="43" width="31" height="3.4" rx="1.7" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="login-brand__text">
+          <span class="login-brand__name" lang="en">CafeHub</span>
+          <span class="login-brand__badge">پنل مدیریت</span>
+        </span>
+      </a>
+
+      <h1 class="login-title" id="login-title">ورود مدیر سایت</h1>
+      <p class="login-subtitle">برای مدیریت کافه‌ها و محتوای صفحه اصلی، اطلاعات حساب مدیریت را وارد کنید.</p>
+
+      <% if (error) { %>
+        <div class="admin-alert admin-alert--error" role="alert">
+          <span><%= error %></span>
+        </div>
+      <% } %>
+
+      <form class="login-form" action="/admin/login" method="post">
+        <div class="admin-field">
+          <label for="identifier">نام کاربری یا ایمیل</label>
+          <input class="admin-input admin-input--ltr" id="identifier" name="identifier" type="text" value="<%= identifier %>" autocomplete="username" required autofocus>
+        </div>
+
+        <div class="admin-field">
+          <label for="password">رمز عبور</label>
+          <input class="admin-input admin-input--ltr" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+
+        <button class="admin-btn admin-btn--gold login-submit" type="submit">ورود به پنل مدیریت</button>
+      </form>
+
+      <div class="login-footer">
+        <a class="admin-link" href="/">بازگشت به صفحه اصلی</a>
+        <span class="login-note">اطلاعات ورود نمونه محلی در فایل README آمده است.</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

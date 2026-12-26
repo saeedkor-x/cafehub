@@ -1,0 +1,102 @@
+<form class="admin-form" action="<%= formAction %>" method="post" enctype="multipart/form-data" data-cafe-form data-max-size="<%= maxUploadBytes %>">
+  <section class="admin-panel">
+    <div class="admin-panel__head">
+      <div>
+        <h2 class="admin-panel__title">اطلاعات کافه</h2>
+        <p class="admin-panel__subtitle">فیلدهای دارای علامت <span class="admin-required">*</span> الزامی هستند.</p>
+      </div>
+    </div>
+
+    <div class="admin-form-grid">
+      <div class="admin-field admin-field--full <%= errors.name ? 'admin-field--error' : '' %>">
+        <label for="name">نام کافه <span class="admin-required">*</span></label>
+        <input class="admin-input" id="name" name="name" type="text" value="<%= values.name %>" maxlength="80" placeholder="مثلاً سونال" required>
+        <% if (errors.name) { %><p class="admin-field__error" role="alert"><%= errors.name %></p><% } %>
+      </div>
+
+      <div class="admin-field <%= errors.address ? 'admin-field--error' : '' %>">
+        <label for="address">آدرس <span class="admin-required">*</span></label>
+        <input class="admin-input" id="address" name="address" type="text" value="<%= values.address %>" maxlength="200" placeholder="تهران، خیابان ولیعصر، پلاک ۲۴۰" required>
+        <% if (errors.address) { %><p class="admin-field__error" role="alert"><%= errors.address %></p><% } %>
+      </div>
+
+      <div class="admin-field <%= errors.rating ? 'admin-field--error' : '' %>">
+        <label for="rating">امتیاز (از ۵) <span class="admin-required">*</span></label>
+        <input class="admin-input admin-input--ltr" id="rating" name="rating" type="number" min="0" max="5" step="0.1" value="<%= values.rating %>" inputmode="decimal" placeholder="4.6" required>
+        <p class="admin-field__hint">عددی بین ۰ تا ۵؛ مثلاً 4.6</p>
+        <% if (errors.rating) { %><p class="admin-field__error" role="alert"><%= errors.rating %></p><% } %>
+      </div>
+
+      <div class="admin-field admin-field--full <%= errors.description ? 'admin-field--error' : '' %>">
+        <label for="description">توضیحات کامل <span class="admin-required">*</span></label>
+        <textarea class="admin-textarea" id="description" name="description" rows="4" maxlength="2000" placeholder="کافه‌ای مدرن با منوی متنوع؛ جایی دنج برای دورهمی‌های دوستانه..." required><%= values.description %></textarea>
+        <p class="admin-field__hint">این متن در پنجره «مشاهده جزئیات» کافه در سایت نمایش داده می‌شود.</p>
+        <% if (errors.description) { %><p class="admin-field__error" role="alert"><%= errors.description %></p><% } %>
+      </div>
+
+      <div class="admin-field admin-field--full <%= errors.short_description ? 'admin-field--error' : '' %>">
+        <label for="short_description">توضیح کوتاه کارت <span class="admin-optional">(اختیاری)</span></label>
+        <input class="admin-input" id="short_description" name="short_description" type="text" value="<%= values.short_description %>" maxlength="180" placeholder="کافه‌ای مدرن با منوی متنوع.">
+        <p class="admin-field__hint">این متن زیر نام کافه در کارت صفحه اصلی نمایش داده می‌شود. اگر خالی بماند، از ابتدای توضیحات کامل ساخته می‌شود.</p>
+        <% if (errors.short_description) { %><p class="admin-field__error" role="alert"><%= errors.short_description %></p><% } %>
+      </div>
+
+      <div class="admin-field <%= errors.hours ? 'admin-field--error' : '' %>">
+        <label for="hours">ساعت کاری <span class="admin-optional">(اختیاری)</span></label>
+        <input class="admin-input" id="hours" name="hours" type="text" value="<%= values.hours %>" maxlength="120" placeholder="هر روز، از ۸ صبح تا ۱۱ شب">
+        <% if (errors.hours) { %><p class="admin-field__error" role="alert"><%= errors.hours %></p><% } %>
+      </div>
+
+      <div class="admin-field <%= errors.special ? 'admin-field--error' : '' %>">
+        <label for="special">پیشنهاد ویژه <span class="admin-optional">(اختیاری)</span></label>
+        <input class="admin-input" id="special" name="special" type="text" value="<%= values.special %>" maxlength="160" placeholder="کاپوچینو و کیک شکلاتی">
+        <% if (errors.special) { %><p class="admin-field__error" role="alert"><%= errors.special %></p><% } %>
+      </div>
+
+      <div class="admin-field <%= errors.is_active ? 'admin-field--error' : '' %>">
+        <label for="is_active">وضعیت انتشار <span class="admin-required">*</span></label>
+        <select class="admin-select" id="is_active" name="is_active" required>
+          <option value="1" <%= String(values.is_active) === '1' ? 'selected' : '' %>>فعال — در سایت نمایش داده شود</option>
+          <option value="0" <%= String(values.is_active) === '0' ? 'selected' : '' %>>غیرفعال — در سایت نمایش داده نشود</option>
+        </select>
+        <% if (errors.is_active) { %><p class="admin-field__error" role="alert"><%= errors.is_active %></p><% } %>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-panel">
+    <div class="admin-panel__head">
+      <div>
+        <h2 class="admin-panel__title">تصویر کافه</h2>
+        <p class="admin-panel__subtitle">فرمت‌های مجاز: JPG، PNG، WebP و GIF — حداکثر حجم: <%= formatNumber(maxUploadMb) %> مگابایت</p>
+      </div>
+    </div>
+
+    <div class="admin-image-upload">
+      <div class="admin-image-preview <%= currentImage ? '' : 'admin-image-preview--empty' %>">
+        <img id="image-preview" src="<%= currentImage || '' %>" alt="<%= currentImage ? 'پیش‌نمایش تصویر کافه' : '' %>" width="357" height="153" <%= currentImage ? '' : 'hidden' %>>
+        <span class="admin-image-preview__empty" id="image-preview-empty" <%= currentImage ? 'hidden' : '' %>>پیش‌نمایش تصویر</span>
+      </div>
+
+      <div class="admin-image-upload__control">
+        <label class="admin-file-label" for="image">
+          <%= currentImage ? 'انتخاب تصویر جدید (اختیاری)' : 'انتخاب تصویر کافه' %> <span class="admin-required">*</span>
+        </label>
+        <input class="admin-file-input" id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-image-input <%= currentImage ? '' : 'required' %>>
+        <p class="admin-field__hint">
+          <% if (currentImage) { %>
+            اگر تصویر جدیدی انتخاب نکنید، تصویر فعلی حفظ می‌شود. با انتخاب تصویر جدید، تصویر قبلی پس از ذخیره موفق حذف می‌شود.
+          <% } else { %>
+            تصویر باید یکی از فرمت‌های JPG، PNG، WebP یا GIF باشد و حجم آن بیشتر از <%= formatNumber(maxUploadMb) %> مگابایت نباشد.
+          <% } %>
+        </p>
+        <p class="admin-field__error" id="image-error" role="alert" <%= errors.image ? '' : 'hidden' %>><%= errors.image || '' %></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="admin-form-actions">
+    <button class="admin-btn admin-btn--gold" type="submit"><%= submitLabel %></button>
+    <a class="admin-btn admin-btn--ghost" href="<%= cancelUrl %>">انصراف</a>
+  </div>
+</form>

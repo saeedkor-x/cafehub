@@ -1,0 +1,159 @@
+<%- include('partials/header') %>
+
+<div class="admin-page-head">
+  <div>
+    <p class="admin-page-head__eyebrow">مدیریت محتوا</p>
+    <h2 class="admin-page-head__title">متن‌های صفحه اصلی</h2>
+    <p class="admin-page-head__text">تغییرات این فرم بلافاصله پس از ذخیره در صفحه اصلی CafeHub نمایش داده می‌شود. فیلدهای ستاره‌دار الزامی هستند.</p>
+  </div>
+  <a class="admin-btn admin-btn--ghost" href="/" target="_blank" rel="noopener noreferrer">مشاهده سایت ↗</a>
+</div>
+
+<form class="admin-form" action="/admin/content" method="post">
+  <section class="admin-panel">
+    <div class="admin-panel__head">
+      <div>
+        <h2 class="admin-panel__title">بخش اصلی (Hero)</h2>
+        <p class="admin-panel__subtitle">عنوان بزرگ، زیرعنوان و دکمه ابتدای صفحه</p>
+      </div>
+    </div>
+
+    <div class="admin-form-grid">
+      <div class="admin-field admin-field--full <%= errors.hero_title ? 'admin-field--error' : '' %>">
+        <label for="hero_title">عنوان اصلی <span class="admin-required">*</span></label>
+        <input class="admin-input" id="hero_title" name="hero_title" type="text" value="<%= values.hero_title %>" maxlength="120" required>
+        <% if (errors.hero_title) { %><p class="admin-field__error" role="alert"><%= errors.hero_title %></p><% } %>
+      </div>
+
+      <div class="admin-field <%= errors.hero_title_highlight ? 'admin-field--error' : '' %>">
+        <label for="hero_title_highlight">عبارت برجسته (طلایی) <span class="admin-optional">(اختیاری)</span></label>
+        <input class="admin-input" id="hero_title_highlight" name="hero_title_highlight" type="text" value="<%= values.hero_title_highlight %>" maxlength="60">
+        <p class="admin-field__hint">عیناً یکی از عبارت‌های عنوان اصلی را بنویسید تا با رنگ طلایی نمایش داده شود.</p>
+        <% if (errors.hero_title_highlight) { %><p class="admin-field__error" role="alert"><%= errors.hero_title_highlight %></p><% } %>
+      </div>
+
+      <div class="admin-field <%= errors.hero_button_text ? 'admin-field--error' : '' %>">
+        <label for="hero_button_text">متن دکمه <span class="admin-required">*</span></label>
+        <input class="admin-input" id="hero_button_text" name="hero_button_text" type="text" value="<%= values.hero_button_text %>" maxlength="60" required>
+        <% if (errors.hero_button_text) { %><p class="admin-field__error" role="alert"><%= errors.hero_button_text %></p><% } %>
+      </div>
+
+      <div class="admin-field admin-field--full <%= errors.hero_subtitle ? 'admin-field--error' : '' %>">
+        <label for="hero_subtitle">زیرعنوان <span class="admin-required">*</span></label>
+        <textarea class="admin-textarea" id="hero_subtitle" name="hero_subtitle" rows="2" maxlength="300" required><%= values.hero_subtitle %></textarea>
+        <% if (errors.hero_subtitle) { %><p class="admin-field__error" role="alert"><%= errors.hero_subtitle %></p><% } %>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-panel">
+    <div class="admin-panel__head">
+      <div>
+        <h2 class="admin-panel__title">بخش کافه‌های محبوب</h2>
+        <p class="admin-panel__subtitle">عنوان و زیرعنوان بالای فهرست کافه‌ها</p>
+      </div>
+    </div>
+
+    <div class="admin-form-grid">
+      <div class="admin-field <%= errors.cafes_title ? 'admin-field--error' : '' %>">
+        <label for="cafes_title">عنوان بخش <span class="admin-required">*</span></label>
+        <input class="admin-input" id="cafes_title" name="cafes_title" type="text" value="<%= values.cafes_title %>" maxlength="100" required>
+        <% if (errors.cafes_title) { %><p class="admin-field__error" role="alert"><%= errors.cafes_title %></p><% } %>
+      </div>
+
+      <div class="admin-field <%= errors.cafes_subtitle ? 'admin-field--error' : '' %>">
+        <label for="cafes_subtitle">زیرعنوان بخش <span class="admin-optional">(اختیاری)</span></label>
+        <input class="admin-input" id="cafes_subtitle" name="cafes_subtitle" type="text" value="<%= values.cafes_subtitle %>" maxlength="250">
+        <% if (errors.cafes_subtitle) { %><p class="admin-field__error" role="alert"><%= errors.cafes_subtitle %></p><% } %>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-panel">
+    <div class="admin-panel__head">
+      <div>
+        <h2 class="admin-panel__title">بخش درباره ما</h2>
+        <p class="admin-panel__subtitle">معرفی CafeHub در بخش «درباره ما»</p>
+      </div>
+    </div>
+
+    <div class="admin-form-grid">
+      <div class="admin-field <%= errors.about_eyebrow ? 'admin-field--error' : '' %>">
+        <label for="about_eyebrow">برچسب کوچک بالای عنوان <span class="admin-optional">(اختیاری)</span></label>
+        <input class="admin-input" id="about_eyebrow" name="about_eyebrow" type="text" value="<%= values.about_eyebrow %>" maxlength="100" placeholder="چرا کافه هاب؟">
+        <% if (errors.about_eyebrow) { %><p class="admin-field__error" role="alert"><%= errors.about_eyebrow %></p><% } %>
+      </div>
+
+      <div class="admin-field <%= errors.about_title ? 'admin-field--error' : '' %>">
+        <label for="about_title">عنوان بخش <span class="admin-required">*</span></label>
+        <input class="admin-input" id="about_title" name="about_title" type="text" value="<%= values.about_title %>" maxlength="150" required>
+        <% if (errors.about_title) { %><p class="admin-field__error" role="alert"><%= errors.about_title %></p><% } %>
+      </div>
+
+      <div class="admin-field admin-field--full <%= errors.about_text ? 'admin-field--error' : '' %>">
+        <label for="about_text">توضیحات بخش <span class="admin-required">*</span></label>
+        <textarea class="admin-textarea" id="about_text" name="about_text" rows="4" maxlength="1500" required><%= values.about_text %></textarea>
+        <% if (errors.about_text) { %><p class="admin-field__error" role="alert"><%= errors.about_text %></p><% } %>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-panel">
+    <div class="admin-panel__head">
+      <div>
+        <h2 class="admin-panel__title">اطلاعات تماس و شبکه‌های اجتماعی</h2>
+        <p class="admin-panel__subtitle">این اطلاعات در بخش «تماس با ما» در پایین صفحه اصلی نمایش داده می‌شود</p>
+      </div>
+    </div>
+
+    <div class="admin-form-grid">
+      <div class="admin-field <%= errors.phone ? 'admin-field--error' : '' %>">
+        <label for="phone">شماره تماس <span class="admin-optional">(اختیاری)</span></label>
+        <input class="admin-input admin-input--ltr" id="phone" name="phone" type="tel" value="<%= values.phone %>" maxlength="30" placeholder="021-12345678" inputmode="tel">
+        <p class="admin-field__hint">اگر خالی بماند، شماره تماس در سایت نمایش داده نمی‌شود.</p>
+        <% if (errors.phone) { %><p class="admin-field__error" role="alert"><%= errors.phone %></p><% } %>
+      </div>
+
+      <div class="admin-field <%= errors.email ? 'admin-field--error' : '' %>">
+        <label for="email">ایمیل <span class="admin-optional">(اختیاری)</span></label>
+        <input class="admin-input admin-input--ltr" id="email" name="email" type="email" value="<%= values.email %>" maxlength="120" placeholder="hello@cafehub.ir" dir="ltr">
+        <p class="admin-field__hint">اگر خالی بماند، ایمیل در سایت نمایش داده نمی‌شود.</p>
+        <% if (errors.email) { %><p class="admin-field__error" role="alert"><%= errors.email %></p><% } %>
+      </div>
+
+      <div class="admin-field admin-field--full <%= errors.address ? 'admin-field--error' : '' %>">
+        <label for="address">آدرس <span class="admin-required">*</span></label>
+        <input class="admin-input" id="address" name="address" type="text" value="<%= values.address %>" maxlength="200" required>
+        <% if (errors.address) { %><p class="admin-field__error" role="alert"><%= errors.address %></p><% } %>
+      </div>
+
+      <div class="admin-field <%= errors.social_instagram ? 'admin-field--error' : '' %>">
+        <label for="social_instagram">لینک اینستاگرام <span class="admin-optional">(اختیاری)</span></label>
+        <input class="admin-input admin-input--ltr" id="social_instagram" name="social_instagram" type="url" value="<%= values.social_instagram %>" maxlength="300" placeholder="https://www.instagram.com/..." dir="ltr">
+        <p class="admin-field__hint">برای مخفی کردن آیکون، این فیلد را خالی بگذارید.</p>
+        <% if (errors.social_instagram) { %><p class="admin-field__error" role="alert"><%= errors.social_instagram %></p><% } %>
+      </div>
+
+      <div class="admin-field <%= errors.social_telegram ? 'admin-field--error' : '' %>">
+        <label for="social_telegram">لینک تلگرام <span class="admin-optional">(اختیاری)</span></label>
+        <input class="admin-input admin-input--ltr" id="social_telegram" name="social_telegram" type="url" value="<%= values.social_telegram %>" maxlength="300" placeholder="https://t.me/..." dir="ltr">
+        <p class="admin-field__hint">برای مخفی کردن آیکون، این فیلد را خالی بگذارید.</p>
+        <% if (errors.social_telegram) { %><p class="admin-field__error" role="alert"><%= errors.social_telegram %></p><% } %>
+      </div>
+
+      <div class="admin-field admin-field--full <%= errors.social_store ? 'admin-field--error' : '' %>">
+        <label for="social_store">لینک فروشگاه آنلاین <span class="admin-optional">(اختیاری)</span></label>
+        <input class="admin-input admin-input--ltr" id="social_store" name="social_store" type="text" value="<%= values.social_store %>" maxlength="300" placeholder="https://shop.example.com  یا  #home" dir="ltr">
+        <p class="admin-field__hint">می‌تواند یک آدرس کامل با http(s)://، یک مسیر داخلی مانند /shop یا یک لینک لنگر مانند #home باشد.</p>
+        <% if (errors.social_store) { %><p class="admin-field__error" role="alert"><%= errors.social_store %></p><% } %>
+      </div>
+    </div>
+  </section>
+
+  <div class="admin-form-actions">
+    <button class="admin-btn admin-btn--gold" type="submit">ذخیره تغییرات</button>
+    <a class="admin-btn admin-btn--ghost" href="/admin">انصراف</a>
+  </div>
+</form>
+
+<%- include('partials/footer') %>

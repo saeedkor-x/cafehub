@@ -92,6 +92,10 @@ img {
   max-width: 100%;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -634,11 +638,15 @@ svg {
 }
 
 .cafe-card__desc {
+  display: -webkit-box;
   margin-top: 2px;
+  overflow: hidden;
   font-size: 0.82rem;
   line-height: 1.85;
   text-align: center;
   color: var(--text-muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .cafe-card__footer {
@@ -646,7 +654,19 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 14px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.cafe-empty {
+  padding: 34px 22px;
+  border: 1px dashed rgba(236, 178, 108, 0.32);
+  border-radius: var(--radius-card);
+  background-color: rgba(255, 255, 255, 0.025);
+  font-size: 0.92rem;
+  line-height: 2;
+  text-align: center;
+  color: var(--text-muted);
 }
 
 .cafe-details:hover {
@@ -732,6 +752,7 @@ svg {
   font-size: clamp(0.86rem, 0.2vw + 0.8rem, 0.94rem);
   line-height: 1.9;
   color: #c1c4d1;
+  white-space: pre-line;
 }
 
 .features {
@@ -877,6 +898,33 @@ svg {
   color: var(--gold);
 }
 
+.footer__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #d0d2de;
+}
+
+.footer__meta a {
+  direction: ltr;
+  unicode-bidi: isolate;
+  transition: color 0.2s;
+}
+
+.footer__meta a:hover {
+  color: var(--gold-soft);
+}
+
+.footer__meta-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--gold);
+}
+
 .footer__copy {
   margin-top: 7px;
   font-family: var(--font-latin);
@@ -983,6 +1031,7 @@ svg {
   font-size: 0.9rem;
   line-height: 2;
   color: #c3c6d4;
+  white-space: pre-line;
 }
 
 .cafe-modal__facts {
@@ -1009,7 +1058,67 @@ svg {
   color: #eef0f6;
 }
 
-/* ---------- 9) انیمیشن‌ها و واکنش‌گرایی ---------- */
+/* ---------- 9) صفحه خطا ---------- */
+.error-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px 16px;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(236, 178, 108, 0.12), transparent 42%),
+    var(--bg);
+}
+
+.error-card {
+  width: min(100%, 560px);
+  padding: 40px 32px;
+  border: 1px solid var(--border-gold);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #202137 0%, #17182c 100%);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.error-card__logo {
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.error-card__logo .logo__icon {
+  color: var(--gold);
+}
+
+.error-card__code {
+  font-family: var(--font-latin);
+  font-size: clamp(4rem, 14vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.error-card__title {
+  margin-top: 12px;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.error-card__text {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  line-height: 2;
+  color: var(--text-muted);
+}
+
+.error-card__cta {
+  height: 48px;
+  margin-top: 26px;
+  padding: 0 26px;
+  font-size: 0.9rem;
+}
+
+/* ---------- 10) انیمیشن‌ها و واکنش‌گرایی ---------- */
 @keyframes menuIn {
   from {
     opacity: 0;

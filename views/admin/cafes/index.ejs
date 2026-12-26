@@ -1,0 +1,71 @@
+<%- include('../partials/header') %>
+
+<div class="admin-page-head">
+  <div>
+    <p class="admin-page-head__eyebrow">مدیریت کافه‌ها</p>
+    <h2 class="admin-page-head__title">فهرست همه کافه‌ها</h2>
+    <p class="admin-page-head__text">
+      <%= formatNumber(cafes.length) %> کافه ثبت شده است؛
+      <%= formatNumber(activeCount) %> کافه فعال در سایت نمایش داده می‌شود و
+      <%= formatNumber(inactiveCount) %> کافه غیرفعال است.
+    </p>
+  </div>
+  <a class="admin-btn admin-btn--gold" href="/admin/cafes/new">افزودن کافه جدید</a>
+</div>
+
+<section class="admin-panel admin-panel--table">
+  <% if (cafes.length === 0) { %>
+    <div class="admin-empty">
+      <p>هنوز هیچ کافه‌ای ثبت نشده است. برای شروع اولین کافه را اضافه کنید.</p>
+      <a class="admin-btn admin-btn--gold admin-btn--sm" href="/admin/cafes/new">افزودن اولین کافه</a>
+    </div>
+  <% } else { %>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th scope="col">تصویر</th>
+            <th scope="col">نام کافه</th>
+            <th scope="col">امتیاز</th>
+            <th scope="col">وضعیت</th>
+            <th scope="col">آخرین ویرایش</th>
+            <th scope="col">عملیات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% cafes.forEach(function (cafe) { %>
+            <tr>
+              <td>
+                <img class="admin-table__thumb" src="<%= cafe.image_path %>" alt="" width="76" height="46" loading="lazy">
+              </td>
+              <td>
+                <a class="admin-table__name" href="/admin/cafes/<%= cafe.id %>"><%= cafe.name %></a>
+                <span class="admin-table__sub">شناسه #<%= cafe.id %></span>
+              </td>
+              <td>
+                <span class="admin-rating">★ <%= formatRating(cafe.rating) %></span>
+              </td>
+              <td>
+                <span class="admin-badge <%= cafe.is_active ? 'admin-badge--active' : 'admin-badge--inactive' %>">
+                  <%= cafe.is_active ? 'فعال' : 'غیرفعال' %>
+                </span>
+              </td>
+              <td class="admin-table__date"><%= formatDateTime(cafe.updated_at) %></td>
+              <td>
+                <div class="admin-table__actions">
+                  <a class="admin-btn admin-btn--ghost admin-btn--xs" href="/admin/cafes/<%= cafe.id %>">مشاهده</a>
+                  <a class="admin-btn admin-btn--outline admin-btn--xs" href="/admin/cafes/<%= cafe.id %>/edit">ویرایش</a>
+                  <form action="/admin/cafes/<%= cafe.id %>/delete" method="post" data-confirm="آیا از حذف کافه «<%= cafe.name %>» مطمئن هستید؟ این عمل قابل بازگشت نیست.">
+                    <button class="admin-btn admin-btn--danger admin-btn--xs" type="submit">حذف</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>
